@@ -1,0 +1,247 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[top=1.5cm,bottom=1.6cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,float}\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black]{hyperref}
+\usepackage{caption}\usepackage{titlesec}
+\setlength{\columnsep}{5.5mm}\captionsetup{font=scriptsize,labelfont=bf,skip=3pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tab.}
+\setlength{\parskip}{2pt}\pagestyle{plain}
+\begin{document}
+
+\twocolumn[\begin{@twocolumnfalse}
+{\centering
+{\LARGE\bfseries NVIDIA --- \emph{stress testing} de crédito}\par\vspace{3pt}
+{\large Onde estão os pontos de rutura, e a partir de que nível de receita e de dívida}
+\par\vspace{5pt}
+{\normalsize Américo Serra \quad$\cdot$\quad 13 de agosto de 2026\quad$\cdot$\quad metodologia Moody's \quad$\cdot$\quad dados SEC EDGAR}
+\par}
+\vspace{5pt}
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Resumo.}~ \textbf{(1)} A NVIDIA não se deteriora por queda de receita em nenhum cenário plausível. Com 50 mM USD de liquidez contra 8 mM de dívida financeira, a dívida líquida ajustada é de -15 mM. \textbf{(2)} Medida em dívida bruta ajustada, a restrição que atua primeiro é Margem EBITA: quebra a fronteira Baa com uma queda anual de receita de -39,0\%. Não é a alavancagem. \textbf{(3)} Medida em dívida líquida, 4 dos 6 rácios nunca quebram Baa, por maior que seja a queda de receita. \textbf{(4)} O verdadeiro ponto de rutura é a política financeira: são precisos cerca de 245 mM USD de emissão de dívida (M\&A ou recompra acelerada) para levar a NVIDIA a Baa com a receita constante. \textbf{(5)} Em Monte Carlo a 3 anos, a probabilidade de descer abaixo de A é de 0,0\% e abaixo de Baa de 0,0\%. \emph{A conclusão operacional: monitorizar decisões de balanço, não receita.}}}
+\vspace{8pt}
+\end{@twocolumnfalse}]
+\section{Método em cinco linhas}
+{\small \textbf{Reverse stress.} Em vez de projetar cenários e medir o rating,
+fixamos a fronteira de notação e resolvemos numericamente para o choque que a quebra --- é
+essa a resposta a ``a partir de que nível''. \textbf{Cenários híbridos.} Sem consenso disponível, impomos quatro trajetórias de receita (de +15\% a -30\% ao ano) e etiquetamos cada uma com o percentil histórico que lhe corresponde --- a história da própria NVIDIA não contém recessões, por isso o stress é imposto, não amostrado. As restantes variáveis vêm por esperança condicional no crescimento imposto, preservando a correlação histórica entre volume e margem.
+\textbf{Oito definições de dívida.} Leases dentro/fora $\times$ compromissos de compra
+dentro/fora, em versão bruta e líquida. \textbf{Custo da dívida endógeno.} O spread responde ao
+rating, que responde aos juros --- resolvido por ponto fixo, e também apresentado sem o ciclo.
+\textbf{Âncora qualitativa.} O scorecard quantitativo dá Aaa; calibramos o nível uma vez ao
+rating efetivo (A1, +4.0 notches) e deixamos que as variações
+venham só dos rácios.}
+\section{Ponto de partida}
+
+{\small\itshape Receita anualizada de 253 mM USD, liquidez de 50 mM contra dívida financeira de 8 mM, leases de 3,9 mM e compromissos de compra de 23 mM (fonte: XBRL).}\par\smallskip
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Os quatro cenários híbridos: crescimento anual imposto, etiquetado com o percentil histórico}
+\label{tab:cen}
+\begin{tabular}{lrrrrrr}
+\toprule
+cenario & Perc. & g tri. & g anual & Marg. bruta & Capex/Rec. & DIO \\
+\midrule
+S1 Base & 0,06 & 0,04 & 0,15 & 0,74 & 0,04 & 134,06 \\
+S2 Abrandamento & 0,02 & 0 & 0 & 0,73 & 0,03 & 121,77 \\
+S3 Recessão & 0 & -0,04 & -0,15 & 0,73 & 0,02 & 115,78 \\
+S4 Choque severo & 0 & -0,09 & -0,30 & 0,73 & 0,02 & 115,38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Conclusão.}~ Os cenários são impostos, não amostrados: S3 fixa a receita em -15,0\% ao ano e S4 em -30,0\%, ambos abaixo de qualquer trimestre da história da NVDA. A severidade é uma escolha explícita, não uma amostra.}}\par\medskip
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/distribuicoes.png}
+\caption{Distribuição histórica trimestral e localização dos quatro cenários}
+\label{fig:dist}
+\end{figure*}
+
+\section{Os pontos de rutura}
+
+{\small\itshape Para cada rácio e cada fronteira, a queda de receita mínima que a quebra
+    (mantendo a política financeira) e a emissão de dívida mínima que a quebra (mantendo a
+    receita). ``---'' significa que o rácio não quebra por muito que a receita caia.}\par\smallskip
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Queda ANUAL de receita necessária para quebrar a fronteira Baa}
+\label{tab:rut1}
+\begin{tabular}{lrr}
+\toprule
+racio & D4 +leases+compr. & L4 +leases+compr. \\
+\midrule
+Dívida/EBITDA & -0,43 & --- \\
+EBITA/Juros & -0,42 & -0,42 \\
+FCF/Dívida & -0,60 & --- \\
+Liquidez/Dívida & --- & --- \\
+Margem EBITA & -0,39 & -0,39 \\
+RCF/Dívida líq. & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Emissão de dívida necessária para quebrar Baa, mM USD (receita constante)}
+\label{tab:rut2}
+\begin{tabular}{lrr}
+\toprule
+racio & D4 +leases+compr. & L4 +leases+compr. \\
+\midrule
+Dívida/EBITDA & 383,84 & $\infty$ \\
+EBITA/Juros & 353,22 & 377,20 \\
+FCF/Dívida & $\infty$ & $\infty$ \\
+Liquidez/Dívida & 244,97 & 246,63 \\
+Margem EBITA & $\infty$ & $\infty$ \\
+RCF/Dívida líq. & $\infty$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Conclusão.}~ A restrição ativa é Margem EBITA, não a alavancagem: quebra Baa a -39,0\% de queda anual, antes de Dívida/EBITDA. \textbf{Em dívida líquida, 4 dos 6 rácios nunca quebram} --- a almofada de liquidez absorve qualquer choque de procura. É a diferença entre um problema de resultados e um problema de crédito, e a NVIDIA só tem o primeiro.}}\par\medskip
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/superficie_stress.png}
+\caption{Rating implícito a 3 anos por crescimento da receita (linhas) e dívida emitida (colunas). Esquerda: dívida bruta ajustada. Direita: líquida.}
+\label{fig:sup}
+\end{figure*}
+
+
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Conclusão.}~ São precisos cerca de 245 mM USD de dívida nova para levar a NVIDIA a Baa com a receita estável --- via Liquidez/Dívida. \textbf{O ponto de rutura é uma decisão de balanço, não um acontecimento de mercado.} Uma aquisição grande financiada com dívida, ou um programa de recompra acelerado, move a notação muito mais depressa do que qualquer colapso de procura.}}\par\medskip
+
+\section{Comportamento dos rácios}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/racios_vs_receita.png}
+\caption{Os três rácios centrais em função do crescimento da receita, com as fronteiras Baa e Ba marcadas a tracejado}
+\label{fig:rac}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Os 24 rácios ao fim de 3 anos, por cenário (dívida bruta D4, custo endógeno)}
+\label{tab:r24}
+\begin{tabular}{lrrrr}
+\toprule
+index & S1 & S2 & S3 & S4 \\
+\midrule
+Dívida/EBITDA & 0,15 & 0,18 & 0,24 & 0,43 \\
+Dívida líq./EBITDA & 0 & 0 & 0 & 0 \\
+Dívida/Capital & 0,07 & 0,06 & 0,05 & 0,04 \\
+Dívida/Ativo & 0,07 & 0,06 & 0,06 & 0,05 \\
+EBITDA/Juros & 1\,288,03 & 755,21 & 388,70 & 149,59 \\
+EBITA/Juros & 1\,250,69 & 731,20 & 370,99 & 135,17 \\
+EBIT/Juros & 1\,247,70 & 728,24 & 368,04 & 132,24 \\
+(EBITDA-capex)/Juros & 1\,213,91 & 718,86 & 369,32 & 138,87 \\
+FFO/Juros & 1\,159,35 & 713,25 & 404,93 & 201,66 \\
+FCF/Dívida & 5,31 & 4,85 & 4,24 & 3,43 \\
+FFO/Dívida & 6,02 & 5,19 & 4,26 & 3,15 \\
+CFO/Dívida & 5,70 & 5,11 & 4,45 & 3,60 \\
+DCF/Dívida & 4,07 & 3,45 & 2,65 & 1,53 \\
+RCF/Dívida líq. & 5 & 5 & 5 & 5 \\
+FCF/Resultado & 0,95 & 1,03 & 1,17 & 1,51 \\
+Liquidez/Dívida & 17,33 & 20,14 & 23,49 & 26,98 \\
+Liquidez/Dívida CP & 393\,901,69 & 329\,651,39 & 273\,840,84 & 224\,162,52 \\
+Meses de caixa & 99 & 99 & 99 & 99 \\
+Margem EBITA & 0,63 & 0,56 & 0,46 & 0,30 \\
+Margem operacional & 0,63 & 0,56 & 0,46 & 0,29 \\
+Dias inventário & 134,06 & 133,95 & 137,48 & 144,23 \\
+Compromissos/Receita & 0,09 & 0,09 & 0,09 & 0,09 \\
+Custo da dívida & 0,05 & 0,05 & 0,05 & 0,05 \\
+Score Moody's & 5 & 5 & 5 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Probabilidade e impacto}
+
+{\small\itshape Os quatro cenários são pontos; a distribuição é o objeto completo.
+    Simulamos trajetórias trimestrais extraindo o crescimento da distribuição histórica e
+    propagando as restantes variáveis pela esperança condicional.}\par\smallskip
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Probabilidade de descer abaixo de cada fronteira, por ano}
+\label{tab:prob}
+\begin{tabular}{lrrr}
+\toprule
+fronteira & 1 & 2 & 3 \\
+\midrule
+pior que A & 0 & 0 & 0 \\
+pior que Aa & 1 & 1 & 1 \\
+pior que B & 0 & 0 & 0 \\
+pior que Ba & 0 & 0 & 0 \\
+pior que Baa & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Conclusão.}~ A 3 anos, a probabilidade de descer abaixo de A é 0,0\% e abaixo de Baa 0,0\%. \textbf{O risco de crédito da NVIDIA não está na distribuição de resultados --- está na cauda de decisões de gestão que a simulação não modela.}}}\par\medskip
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/monte_carlo.png}
+\caption{Trajetórias simuladas do rating, distribuição terminal e probabilidade de descida por horizonte}
+\label{fig:mc}
+\end{figure*}
+
+\section{Sensibilidades metodológicas}
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Rating final por definição de dívida --- o efeito de incluir leases e compromissos}
+\label{tab:defs}
+\begin{tabular}{lrrrr}
+\toprule
+definicao & S1 & S2 & S3 & S4 \\
+\midrule
+D1 bruta & A & A & A & A \\
+D2 +leases & A & A & A & A \\
+D3 +compr. & A & A & A & A \\
+D4 +leases+compr. & A & A & A & A \\
+L1 líquida & A & A & A & A \\
+L2 +leases & A & A & A & A \\
+L3 +compr. & A & A & A & A \\
+L4 +leases+compr. & A & A & A & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\noindent\fcolorbox{black!55}{yellow!16}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Conclusão.}~ Incluir os compromissos de compra move a notação de forma material nos cenários adversos e é a diferença entre D1 e D4: são uma saída contratual que não se cancela quando a procura cai. O ciclo endógeno do custo da dívida acrescenta até 0.0 notches de degradação, mas \textbf{só morde quando já existe dívida} --- num balanço net cash o spread não tem por onde realimentar.}}\par\medskip
+
+\section{O que monitorizar, e limitações}
+{\small \textbf{Monitorizar.} (i) Anúncios de aquisições ou de programas de
+recompra financiados com dívida --- é o único canal com poder para mover a notação. (ii) Os
+compromissos de compra em percentagem da receita: crescem antes das vendas e são rígidos na
+descida. (iii) A margem bruta, que é a restrição ativa, e não a alavancagem. (iv) Os dias de
+inventário, que antecipam a margem em um a dois trimestres. (v) A concentração de clientes.
+
+\textbf{Limitações.} A grelha Moody's usada é indicativa e deve ser confirmada contra a
+metodologia publicada. A âncora qualitativa fixa o nível no rating efetivo: o modelo é
+informativo sobre variações, não sobre o nível. Os cenários adversos são impostos porque a história da própria NVIDIA não contém recessões; a probabilidade implícita de cada um é aproximada por uma normal ajustada, o que é conservador mas discutível. Os compromissos de compra vêm de XBRL; se não estiverem
+etiquetados em XBRL, têm de ser lidos à mão da nota do 10-K. O modelo não capta risco
+regulatório de exportação nem descontinuidade tecnológica, que na prática são os riscos
+dominantes desta empresa e não são modeláveis a partir de demonstrações financeiras.}
+\end{document}

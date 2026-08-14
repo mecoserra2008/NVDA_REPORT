@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!45!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\begin{center}{\LARGE\bfseries Proposta de Framework --- \textit{Stress Testing} de Crédito da NVIDIA}\end{center}
+\vspace{2pt}
+
+
+\textbf{Autor:} Américo Serra $\cdot$ \textbf{Estado:} proposta para debate (v1 $\cdot$ dados corrigidos) $\cdot$ \textbf{Dados:} SEC EDGAR (XBRL)
+
+
+\begin{center}\fcolorbox{black!40}{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small Documento de trabalho para acordar o \textbf{framework} antes de produzir o relatório final. Todos os números são preliminares e servem só para ilustrar o desenho --- ver \textit{Itens de integridade de dados} antes de qualquer valor ir a comité.}}\end{center}
+
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+
+
+\section*{0. Objetivo}
+
+Relatório de risco de crédito \textbf{exclusivamente para a NVIDIA} que responde a três perguntas:
+
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \textbf{A partir de que nível de dívida} é que a qualidade creditícia começa a deteriorar-se?
+\item \textbf{A partir de que nível de receita} (queda) é que se deteriora?
+\item Como se comportam os \textbf{rácios-chave} --- alavancagem, Dívida/EBITDA, cobertura de juros, FCF/dívida, entre muitos outros --- em \textbf{4 cenários}?
+\end{enumerate}
+
+
+O framework responde às perguntas 1 e 2 com uma lente de \textbf{reverse-stress} (fixamos a fronteira de rating e resolvemos para o choque que a quebra) e à pergunta 3 com uma \textbf{matriz de rácios $\times$ cenários}. É deliberadamente mais rico em rácios do que o pedido mínimo.
+
+
+
+\section*{Princípio central}
+
+A história da própria NVIDIA \textbf{não contém nenhuma recessão}: mesmo o seu pior trimestre (percentil 5) corresponde ainda a \textasciitilde{}+10\%/ano de crescimento. Amostrar percentis da história dá, por isso, cenários "severos" que continuam em crescimento --- inúteis para um comité de crédito. Os cenários de stress têm de ser \textbf{impostos} (narrativos), e cada um é \textbf{etiquetado com o percentil histórico} que lhe corresponde para manter a leitura de probabilidade. É esta a abordagem \textbf{híbrida} que se propõe.
+
+
+
+\section*{Snapshot atual (SEC EDGAR, ilustrativo)}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l Y Y Y Y}
+\toprule
+\textbf{Item} & \textbf{Valor} & \textbf{} & \textbf{Item} & \textbf{Valor} \\
+\midrule
+Receita (run-rate, últ. trim. $\times$4) & \textasciitilde{}253 mM &  & Dívida financeira & 8,5 mM \\
+Margem bruta & 73,9\% &  & Leases & 3,9 mM \\
+Capex / receita & 2,7\% &  & Compromissos de compra & 22,7 mM \\
+Dias de inventário (DIO) & 114 d &  & Liquidez (caixa + invest. CP) & 50,3 mM \\
+Âncora qualitativa & +4,0 notches (score 1,0 $\rightarrow$ A1) &  & \textbf{Dívida líquida ajustada (L4)} & \textbf{\textasciitilde{}-15 mM (net cash)} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\begin{center}\fcolorbox{black!40}{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small \textbf{Integridade de dados:} \textbf{(i)} \textit{RESOLVIDO} --- a liquidez estava subcaptada (só caixa, 13,2 mM) porque a NVDA migrou o tag de investimentos de curto prazo para `DebtSecuritiesCurrent`; com o alias corrigido a liquidez passa a \textasciitilde{}50 mM (caixa 13 + investimentos 37), logo \textbf{net cash}; \textbf{(ii)} confirmar a fonte dos compromissos de compra (nota "\textit{Commitments and Contingencies}" do 10-K vs XBRL); \textbf{(iii)} convenção de anualização (run-rate do último trimestre vs \textit{trailing twelve months}).}}\end{center}
+
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+
+
+\section*{1. Métrica de qualidade creditícia}
+
+Um \textbf{score tipo Moody's} (1 = Aaa \dots{} 18 = Caa) construído a partir de um \textbf{scorecard ponderado de rácios} mais \textbf{uma âncora qualitativa} calibrada uma única vez ao rating efetivo da NVDA (A1). O modelo é informativo sobre \textbf{variações (notches)}, não sobre o nível absoluto. Deterioração = migração de notches e travessia de fronteiras de rating (A $\rightarrow$ Baa $\rightarrow$ Ba).
+
+
+
+\section*{2. Definições de dívida --- a escolha é a conclusão}
+
+Apresentamos uma \textbf{escada} de definições, não um número único, porque para a NVIDIA a definição adotada muda a conclusão:
+
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l Y Y}
+\toprule
+\textbf{Definição} & \textbf{Composição} & \textbf{Uso no relatório} \\
+\midrule
+D1 & Dívida financeira bruta & referência \\
+D4 & D1 + leases + compromissos de compra & \textbf{headline bruta ajustada} \\
+L4 & D4 - liquidez & \textbf{headline líquida ajustada} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+O núcleo usa \textbf{D4} e \textbf{L4}. A grelha completa de 8 definições (leases dentro/fora $\times$ compromissos dentro/fora, em bruta e líquida) fica no \textbf{anexo avançado}.
+
+
+
+\section*{3. Os 4 cenários (híbrido)}
+
+Trajetórias de receita \textbf{explícitas}; as variáveis secundárias (margem, capex, DIO, retorno a acionistas) movem-se por \textbf{esperança condicional histórica}, o que preserva o co-movimento empírico entre volume e margem em vez de o impor. As percentagens abaixo são \textbf{defaults para o debate}.
+
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l Y Y Y Y}
+\toprule
+\textbf{\#} & \textbf{Nome} & \textbf{Receita YoY} & \textbf{Narrativa} & \textbf{vs história NVDA} \\
+\midrule
+S1 & Base & +15\% & moderação do hiper-crescimento & \textasciitilde{}P50 prospetivo \\
+S2 & Abrandamento & 0\% (plano) & digestão do capex de IA & abaixo de P05 \\
+S3 & Recessão de semicondutores & -15\% & ciclo descendente clássico & muito abaixo de P05 \\
+S4 & Choque severo & -30\% & \textit{pullback} de \textit{hyperscalers} + controlo de exportações & imposto \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\textbf{Sobreposição de dívida.} Cada cenário corre também a níveis de \textbf{emissão incremental de dívida} (0 / 50 / 100 / 200 mM USD), o que permite cruzar os \textbf{dois eixos} --- receita $\times$ dívida --- na mesma vista e responder às perguntas 1 e 2 em conjunto.
+
+
+
+\section*{4. Taxonomia de rácios (muito além dos \textasciitilde{}4 pedidos)}
+
+Cada rácio é mostrado com as suas \textbf{fronteiras de rating Moody's} (Aaa \dots{} B), para que a deterioração seja visível rácio a rácio. São \textasciitilde{}24 rácios em 6 famílias:
+
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l Y}
+\toprule
+\textbf{Família} & \textbf{Rácios} \\
+\midrule
+\textbf{Alavancagem} & Dívida/EBITDA $\cdot$ Dívida líq./EBITDA $\cdot$ Dívida/Capital $\cdot$ Dívida/Ativo \\
+\textbf{Cobertura de juros} & EBITDA/Juros $\cdot$ EBITA/Juros $\cdot$ EBIT/Juros $\cdot$ (EBITDA-capex)/Juros $\cdot$ FFO/Juros \\
+\textbf{Fluxo de caixa / serviço de dívida} & FCF/Dívida $\cdot$ FFO/Dívida $\cdot$ CFO/Dívida $\cdot$ RCF/Dívida líq. $\cdot$ DCF/Dívida $\cdot$ FCF/Resultado \\
+\textbf{Liquidez} & Liquidez/Dívida $\cdot$ Liquidez/Dívida CP $\cdot$ Meses de caixa \\
+\textbf{Margem / eficiência} & Margem EBITA $\cdot$ Margem operacional $\cdot$ Dias de inventário $\cdot$ Compromissos/Receita \\
+\textbf{Custo / compósito} & Custo da dívida implícito $\cdot$ \textbf{Score / Rating Moody's} (\textit{headline}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+
+\section*{5. Pontos de stress --- a lente "a partir de que nível"}
+
+Para cada rácio-chave e cada fronteira de rating (Baa, Ba) resolvemos numericamente:
+
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{Ponto de rutura de receita} --- a queda mínima de receita que leva o rácio à fronteira, mantendo a política financeira constante.
+\item \textbf{Ponto de rutura de dívida} --- a emissão mínima de dívida que leva o rácio à fronteira, mantendo a receita constante.
+\end{itemize}
+
+
+A saída é uma \textbf{tabela de limiares} mais a identificação da \textbf{restrição ativa} (o rácio que quebra primeiro). No estado atual dos dados (net cash), a restrição ativa é a \textbf{Margem EBITA}, e a fronteira Baa só quebra com uma queda de receita de \textbf{-39\%/ano} --- ou, a receita constante, com \textasciitilde{}\textbf{245 mM USD} de emissão de dívida nova --- ou seja, \textit{a receita não é o risco de crédito da NVIDIA; a política de balanço (emissão de dívida) é}. Complementa-se com uma \textbf{superfície de stress}: o rating implícito sobre a grelha receita $\times$ dívida, uma imagem que responde aos dois eixos de uma só vez.
+
+
+
+\section*{6. Entregáveis do relatório final}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{Matriz rácios $\times$ 4 cenários} --- a tabela central pedida pelo chefe.
+\item \textbf{Tabelas de pontos de stress} (receita-para-quebrar e dívida-para-quebrar) + restrição ativa.
+\item \textbf{Superfície de stress} + gráficos de rácio-vs-receita e rácio-vs-dívida.
+\item \textbf{Sumário de 1 página} para comité + \textbf{apêndice técnico}.
+\end{itemize}
+
+
+
+\section*{7. Módulos avançados (opcionais, em anexo)}
+
+Monte Carlo (probabilidade de descer abaixo de cada fronteira, por horizonte) $\cdot$ custo da dívida \textbf{endógeno} (o spread responde ao rating, resolvido por ponto fixo) $\cdot$ grelha completa de 8 definições de dívida $\cdot$ sensibilidade a custos e pressupostos.
+
+
+
+\section*{8. Decisões em aberto para o debate}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item Trajetórias exatas de receita e \textbf{horizonte} (3 anos trimestral? 5 anos anual?).
+\item \textbf{Grelha de rating} (confirmar contra a metodologia Moody's publicada) e âncora-alvo (A1).
+\item Qual a definição de dívida \textbf{headline} (D4? L4? ambas lado a lado?).
+\item \textbf{Validação da captura de liquidez} (ver itens de integridade de dados).
+\item Tratamento dos \textbf{compromissos de compra} --- são a maior componente da dívida ajustada.
+\end{enumerate}
+
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+
+\textit{Nota de implementação: o motor de cálculo (scorecard, cenários, reverse-stress) já existe e foi validado; a construção do relatório final arranca depois de este framework ser acordado.}
+
+
+\end{document}

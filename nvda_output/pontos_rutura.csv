@@ -1,0 +1,25 @@
+,definicao,racio,fronteira,queda_tri,queda_anual,divida_necessaria
+0,D4 +leases+compr.,Dívida/EBITDA,Baa,-0.12938490937588346,-0.42548051492773975,383.8356538034688
+1,D4 +leases+compr.,Dívida/EBITDA,Ba,-0.13205426118736938,-0.4324942041106742,inf
+2,D4 +leases+compr.,EBITA/Juros,Baa,-0.12826411211166866,-0.42251633762802254,353.22354367024553
+3,D4 +leases+compr.,EBITA/Juros,Ba,-0.13041725890941844,-0.42820066454686034,inf
+4,D4 +leases+compr.,FCF/Dívida,Baa,-0.2070239149835947,-0.6045966364747921,inf
+5,D4 +leases+compr.,FCF/Dívida,Ba,-0.20833779081106008,-0.6072106935517485,inf
+6,D4 +leases+compr.,RCF/Dívida líq.,Baa,-inf,-inf,inf
+7,D4 +leases+compr.,RCF/Dívida líq.,Ba,-inf,-inf,inf
+8,D4 +leases+compr.,Margem EBITA,Baa,-0.1162232924052267,-0.38994329424453966,inf
+9,D4 +leases+compr.,Margem EBITA,Ba,-0.12332441215162095,-0.4093153937014974,inf
+10,D4 +leases+compr.,Liquidez/Dívida,Baa,-inf,-inf,244.96600301014473
+11,D4 +leases+compr.,Liquidez/Dívida,Ba,-inf,-inf,351.6944049903942
+12,L4 +leases+compr.,Dívida/EBITDA,Baa,-inf,-inf,inf
+13,L4 +leases+compr.,Dívida/EBITDA,Ba,-inf,-inf,inf
+14,L4 +leases+compr.,EBITA/Juros,Baa,-0.1285545374177476,-0.42328552506956607,377.1982387824487
+15,L4 +leases+compr.,EBITA/Juros,Ba,-0.1306520560225472,-0.428817983453589,inf
+16,L4 +leases+compr.,FCF/Dívida,Baa,-inf,-inf,inf
+17,L4 +leases+compr.,FCF/Dívida,Ba,-inf,-inf,inf
+18,L4 +leases+compr.,RCF/Dívida líq.,Baa,-inf,-inf,inf
+19,L4 +leases+compr.,RCF/Dívida líq.,Ba,-inf,-inf,inf
+20,L4 +leases+compr.,Margem EBITA,Baa,-0.1162232924052267,-0.38994329424453966,inf
+21,L4 +leases+compr.,Margem EBITA,Ba,-0.12332441215162095,-0.4093153937014974,inf
+22,L4 +leases+compr.,Liquidez/Dívida,Baa,-inf,-inf,246.6348414607758
+23,L4 +leases+compr.,Liquidez/Dívida,Ba,-inf,-inf,355.28387453894084
